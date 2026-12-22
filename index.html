@@ -274,6 +274,8 @@ h2{
 }
 /* El área central de cada afiche contiene la foto del equipo. */
 .afiche img{width:100%;height:100%;object-fit:cover;object-position:center 41.5%}
+/* El logo de Asesinos ocupa más espacio bajo la mesa. */
+.afiche img[src="parejas/asesinos.webp"]{object-position:center 36%;transform:scale(1.11)}
 .afiche::after{
   content:"";position:absolute;right:12px;bottom:12px;width:30px;height:30px;
   background:linear-gradient(white,white) center/12px 1px no-repeat,
