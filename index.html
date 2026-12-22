@@ -235,17 +235,71 @@ h2{
 .ticket p{font-size:11px;color:var(--muted);line-height:1.8}
 .ticket strong{font:24px Georgia,serif;color:var(--text)}
 .ticket>span{font:40px Georgia,serif;color:var(--gold)}
-.pairs{border-block:1px solid var(--gold);background:linear-gradient(115deg,#322516,#13110e 70%)}
-.pairs-title{display:flex;align-items:center;gap:clamp(18px,4vw,60px);margin-bottom:32px}
-.pairs-title .eyebrow{margin-bottom:10px}
-.pairs-mark{position:relative;flex:none;width:clamp(58px,10vw,120px);aspect-ratio:1;color:var(--gold)}
-.pairs-mark span{position:absolute;top:12%;left:12%;width:52%;height:75%;display:grid;
-  place-items:center;border:1px solid currentColor;border-radius:6%;background:#191611;
-  font:clamp(19px,3vw,38px) Georgia,serif;transform:rotate(-15deg)}
-.pairs-mark span+span{left:36%;top:17%;transform:rotate(12deg)}
-.pairs-terms{display:flex;flex-wrap:wrap;gap:24px 60px;border-block:1px solid var(--line);
+.pairs{border-block:1px solid var(--gold);background:linear-gradient(125deg,#251c10,#100e0b 65%)}
+.content.pairs,#second-chance{padding-block:clamp(42px,5.5vw,80px)}
+.evento-resumen{display:grid;grid-template-columns:3fr 2fr;gap:5%;align-items:center}
+.evento-resumen h2{margin:18px 0}
+#titulo-second em{display:block}
+.evento-resumen time{font:clamp(19px,2vw,27px)/1.35 Georgia,serif;color:var(--gold)}
+.evento-resumen .muted{font-size:15px;color:#c8bda9}
+.evento-resumen .text-link{display:inline-flex;gap:14px;align-items:center;margin-top:12px;
+  font-size:15px;color:var(--gold)}
+.pairs-terms{display:flex;flex-wrap:wrap;gap:22px clamp(22px,4vw,60px);border-block:1px solid var(--line);
   padding:22px 0;margin:24px 0}
 .pairs-terms dd{margin:4px 0 0;font:22px Georgia,serif}
+.trofeo{
+  position:relative;display:grid;place-items:center;margin:0;
+  background:radial-gradient(closest-side,#b473203d,transparent)
+}
+.trofeo button{
+  padding:0;border:0;background:none;cursor:zoom-in;mix-blend-mode:screen;
+  transform:translateY(var(--desplazamiento,0))
+}
+.trofeo img{width:auto;height:clamp(320px,34vw,450px);object-fit:contain}
+.parejas-confirmadas{margin-top:clamp(52px,6vw,80px)}
+.parejas-confirmadas h3{
+  display:flex;align-items:center;gap:24px;font:clamp(30px,4vw,50px)/1.1 Georgia,serif;
+  letter-spacing:-.025em
+}
+.parejas-confirmadas h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.lista-parejas{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;
+  list-style:none;padding:0;margin:32px 0 0
+}
+.lista-parejas h4{margin:0 0 6px;font:clamp(22px,2vw,27px)/1.15 Georgia,serif}
+.lista-parejas p{font-size:14px;line-height:1.5;color:var(--gold)}
+.afiche{
+  display:block;position:relative;width:100%;aspect-ratio:6/5;margin-bottom:16px;
+  padding:0;background:var(--bg);border:1px solid var(--line);cursor:zoom-in;overflow:hidden
+}
+/* El área central de cada afiche contiene la foto del equipo. */
+.afiche img{width:100%;height:100%;object-fit:cover;object-position:center 41.5%}
+.afiche::after{
+  content:"";position:absolute;right:12px;bottom:12px;width:30px;height:30px;
+  background:linear-gradient(white,white) center/12px 1px no-repeat,
+    linear-gradient(white,white) center/1px 12px no-repeat,#0a0906cc;
+  border:1px solid #ead2a480;border-radius:50%
+}
+.afiche:hover,.afiche:focus-visible{border-color:var(--gold)}
+@media(max-width:1100px){
+  .lista-parejas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pairs-terms{display:grid;grid-template-columns:repeat(2,1fr)}
+  .pairs .pairs-terms{grid-template-columns:repeat(3,1fr);gap:12px}
+  .pairs-terms dd span{display:block;margin-top:4px;color:#c8bda9;font:14px Arial,sans-serif}
+}
+@media(max-width:800px){
+  .lista-parejas{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+  .evento-resumen{grid-template-columns:1fr;gap:36px}
+  .trofeo img{height:clamp(260px,62vw,330px)}
+}
+@media(max-width:480px){
+  .lista-parejas{grid-template-columns:1fr}
+  .evento-resumen h2{font-size:clamp(38px,10vw,47px)}
+  .pairs-terms{padding:16px 0;margin:18px 0;gap:16px 10px}
+  .pairs-terms dd{font-size:clamp(16px,5vw,20px)}
+  .pairs-terms .eyebrow{letter-spacing:.13em}
+  .evento-resumen .muted{line-height:1.6}
+}
 .qualified{
   background:linear-gradient(#11110e,#090908);
   border-top:1px solid #ffffff0a
@@ -426,7 +480,6 @@ dialog::backdrop{background:#000e;backdrop-filter:blur(7px)}
 #intro .eyebrow{font-size:clamp(16px,1.6vw,24px);font-weight:bold;letter-spacing:.12em}
 #intro .date{font-size:clamp(22px,2.5vw,36px);letter-spacing:.035em;line-height:1.15}
 .agenda-row time{font-size:clamp(19px,2.2vw,30px);white-space:nowrap}
-#parejas time,#second-chance time{display:inline-block;font:bold clamp(18px,2vw,28px)/1.35 Georgia,serif;color:var(--gold);letter-spacing:normal;text-transform:none}
 #video-oficial{text-align:center;padding:4rem 1rem;background:#12110f;scroll-margin-top:var(--nav-height)}
 #video-oficial h2{font:clamp(34px,5vw,60px) Georgia,serif;margin:0 0 1.4rem}
 #video-oficial video{display:block;margin:auto;max-width:100%;height:min(68svh,740px);aspect-ratio:478/850;object-fit:contain;background:#000}
@@ -436,6 +489,7 @@ dialog::backdrop{background:#000e;backdrop-filter:blur(7px)}
 .intro-acciones{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:12px 10px max(12px,env(safe-area-inset-bottom))}
 #bienvenida [hidden]{display:none}
 html:has(#bienvenida[open]){overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -607,33 +661,54 @@ html:has(#bienvenida[open]){overflow:hidden}
 
   <section class="content pairs" id="parejas" aria-labelledby="titulo-parejas">
     <div class="wrap">
-      <div class="pairs-title">
-        <div class="pairs-mark" aria-hidden="true"><span>♠</span><span>♦</span></div>
+      <div class="evento-resumen">
         <div>
-          <p class="eyebrow">RIO 10K · Torneo alterno</p>
+          <p class="eyebrow">RIO 10K · Torneo alterno · Tag Team</p>
           <h2 id="titulo-parejas">Torneo de <em>Parejas</em></h2>
+          <time datetime="2027-01-15">Viernes 15 de enero de 2027</time>
+          <dl class="pairs-terms">
+            <div><dt class="eyebrow">Buy-in</dt><dd>$40 <span>por equipo</span></dd></div>
+            <div><dt class="eyebrow">Recompra</dt><dd>$40 <span>por equipo</span></dd></div>
+            <div><dt class="eyebrow">Add-on</dt><dd>Sin add-on</dd></div>
+          </dl>
+          <p class="muted">Puedes jugar el Main Event mientras tu pareja juega el torneo alterno.</p>
+          <a class="text-link" href="#parejas-confirmadas">Ver parejas confirmadas <span aria-hidden="true">↓</span></a>
         </div>
+        <figure class="trofeo">
+          <button type="button" aria-haspopup="dialog" aria-label="Ampliar trofeo del Torneo de Parejas">
+            <img loading="lazy" src="trofeos/parejas.webp" width="1339" height="1888"
+              alt="Trofeo de primer lugar · Torneo de Parejas">
+          </button>
+        </figure>
       </div>
-      <p class="stack"><time datetime="2027-01-15">Viernes 15 de enero de 2027</time> · Tag Team</p>
-      <dl class="pairs-terms">
-        <div><dt class="eyebrow">Buy-in</dt><dd>$40 por equipo</dd></div>
-        <div><dt class="eyebrow">Recompra</dt><dd>$40 por equipo</dd></div>
-        <div><dt class="eyebrow">Add-on</dt><dd>Sin add-on</dd></div>
-      </dl>
-      <p class="muted">Puedes jugar el Main Event mientras tu pareja juega el torneo alterno.</p>
+      <section class="parejas-confirmadas" id="parejas-confirmadas" aria-labelledby="titulo-confirmadas">
+        <h3 id="titulo-confirmadas">Parejas confirmadas</h3>
+        <ul class="lista-parejas" id="lista-parejas"></ul>
+      </section>
     </div>
   </section>
 
   <section class="content" id="second-chance" aria-labelledby="titulo-second">
     <div class="wrap">
-      <p class="eyebrow"><time datetime="2027-01-17">Domingo 17 de enero de 2027</time></p>
-      <h2 id="titulo-second">Second Chance <em>Mixed Bounty</em></h2>
-      <dl class="pairs-terms">
-        <div><dt class="eyebrow">Juegos</dt><dd>Texas y PLO 4-5</dd></div>
-        <div><dt class="eyebrow">Modalidad</dt><dd>Dealer Choice</dd></div>
-        <div><dt class="eyebrow">Mesa</dt><dd>8 Max</dd></div>
-        <div><dt class="eyebrow">Buy-in</dt><dd>15-15</dd></div>
-      </dl>
+      <div class="evento-resumen">
+        <div>
+          <p class="eyebrow">RIO 10K · Torneo alterno</p>
+          <h2 id="titulo-second">Second Chance <em>Mixed Bounty</em></h2>
+          <time datetime="2027-01-17">Domingo 17 de enero de 2027</time>
+          <dl class="pairs-terms">
+            <div><dt class="eyebrow">Juegos</dt><dd>Texas y PLO 4-5</dd></div>
+            <div><dt class="eyebrow">Modalidad</dt><dd>Dealer Choice</dd></div>
+            <div><dt class="eyebrow">Mesa</dt><dd>8 Max</dd></div>
+            <div><dt class="eyebrow">Buy-in</dt><dd>15-15</dd></div>
+          </dl>
+        </div>
+        <figure class="trofeo">
+          <button type="button" aria-haspopup="dialog" aria-label="Ampliar trofeo de Second Chance">
+            <img loading="lazy" src="trofeos/second-chance.webp" width="1339" height="1888"
+              alt="Trofeo de campeón · Second Chance">
+          </button>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -651,8 +726,8 @@ html:has(#bienvenida[open]){overflow:hidden}
 
       <div class="filters" id="filtros" hidden>
         <input id="buscar" type="search"
-          placeholder="Buscar por nombre o ciudad"
-          aria-label="Buscar por nombre o ciudad">
+          placeholder="Buscar por nombre, alias o ciudad"
+          aria-label="Buscar por nombre, alias o ciudad">
         <select id="dia" aria-label="Filtrar por día">
           <option value="">Todos los días</option>
           <option>1A</option>
@@ -831,7 +906,12 @@ const CLASIFICADOS = [
   {
     "nombre": "Ramiro G",
     "foto": "clasificados/clasificado_23_ramiro_g.webp"
-  }
+  },
+  { "nombre": "Rolo", "foto": "clasificados/clasificado_25_rolo.webp" },
+  { "nombre": "Francisco Santillan", "foto": "clasificados/clasificado_26_francisco_santillan.webp", "alias": "Tira Pollo" },
+  { "nombre": "Nelson Aguirre", "foto": "clasificados/clasificado_27_nelson_aguirre.webp" },
+  { "nombre": "Alex Asqui", "foto": "clasificados/clasificado_28_alex_asqui.webp" },
+  { "nombre": "Jota King", "foto": "clasificados/clasificado_29_jota_king.webp", "alias": "Coinflip" }
 ];
 
 const $ = s => document.querySelector(s);
@@ -845,6 +925,7 @@ const reducir = matchMedia("(prefers-reduced-motion: reduce)");
 const fondo = $("#fondo");
 const pista = $("#inicio");
 const escena = $(".cinema");
+const trofeos = document.querySelectorAll(".trofeo");
 
 let videoActual = "torneo.mp4";
 let pendiente = false;
@@ -909,6 +990,13 @@ function buscarTiempo() {
 
 function actualizar() {
   pendiente = false;
+
+  for (const trofeo of trofeos) {
+    const { top, height } = trofeo.getBoundingClientRect();
+    const progreso = clip((innerHeight - top) / (innerHeight + height));
+    const desplazamiento = reducir.matches ? 0 : (progreso - .5) * 24;
+    trofeo.style.setProperty("--desplazamiento", desplazamiento + "%");
+  }
 
   const p = reducir.matches
     ? 0
@@ -1112,7 +1200,7 @@ const participantes = CLASIFICADOS.filter(p =>
 function mostrarJugadores() {
   const encontrados = participantes.filter(p =>
     (!$("#dia").value || p.dia === $("#dia").value) &&
-    normalizar([p.nombre, p.ciudad, p.dia].join(" "))
+    normalizar([p.nombre, p.alias, p.ciudad, p.dia].join(" "))
       .includes(normalizar($("#buscar").value))
   );
 
@@ -1177,6 +1265,7 @@ function mostrarJugadores() {
         "p",
         "muted",
         [
+          p.alias,
           p.ciudad,
           p.dia ? "Día " + p.dia : "",
           puntos
@@ -1267,5 +1356,6 @@ if (location.protocol === "file:") {
   else iniciar();
 })();
 </script>
+<script src="eventos-alternos.js"></script>
 </body>
 </html>
