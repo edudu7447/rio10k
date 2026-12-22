@@ -7,7 +7,8 @@ const parejasConfirmadas = [
   ["Pastaza", "Diego Fer", "Paul Vasquez", "parejas/pastaza.webp"],
   ["Club La Rocka", "Ruso", "La Cajera", "parejas/club-la-rocka.webp"],
   ["Royal Flush", "Francisco Santillan", "Jorge Vergara", "parejas/royal-flush.webp"],
-  ["Asesinos", "Fierro", "Granizo", "parejas/asesinos.webp"]
+  ["Asesinos", "Fierro", "Granizo", "parejas/asesinos.webp"],
+  ["Francotiradores", "Felipão Navarrete", "Byron Escudero", "parejas/francotiradores.jpg"]
 ];
 
 const listaParejas = $("#lista-parejas");
