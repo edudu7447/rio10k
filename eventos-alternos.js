@@ -10,8 +10,9 @@ const parejasConfirmadas = [
   ["Asesinos", "Fierro", "Granizo", "parejas/asesinos.webp"],
   ["Francotiradores", "Felipão Navarrete", "Byron Escudero", "parejas/francotiradores.jpg"],
   ["Paso y Pipaso", "Waris", "Trotry", "parejas/paso-y-pipaso.webp"],
-  ["Rompe As", "Renato", "Tutty", "parejas/rompe-as.webp"],
-  ["SharkTV", "Mateo Carpio", "Diego Pico", "parejas/sharktv.webp"]
+  ["Rompe Ass", "Renato", "Tutty", "parejas/rompe-as.webp?v=2"],
+  ["SharkTV", "Diego Pico", "Mateo Carpio", "parejas/sharktv.webp?v=2"],
+  ["Guano City", "Dr Ronal", "Chichita de Guano", "parejas/guano-city.webp"]
 ];
 
 const listaParejas = $("#lista-parejas");
